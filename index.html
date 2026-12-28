@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>כאן כותבים</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="תרגול איות בעברית לכיתות א' עד ח': שומעים מילה, כותבים אותה ורואים איפה טעיתם.">
+<meta name="theme-color" content="#1f5ad1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home" class="cover">
+  <div class="sticker">
+    <h1>כאן כותבים</h1>
+    <p class="lead">שומעים מילה, כותבים אותה ורואים איפה טעיתם.</p>
+    <div class="demo" aria-hidden="true">
+      <div class="row"><span class="tile">ש</span><span class="tile">ו</span><span class="tile">ל</span><span class="tile bad">כ</span><span class="tile">ן</span></div>
+      <div class="row"><span class="tile">ש</span><span class="tile">ו</span><span class="tile">ל</span><span class="tile fix" style="--k:0">ח</span><span class="tile">ן</span></div>
+    </div>
+    <button id="resume" class="go" hidden></button>
+    <h2 id="askGrade">באיזו כיתה אתם?</h2>
+    <div class="grades" id="grades"></div>
+  </div>
+  <nav class="more">
+    <button id="openList" hidden></button>
+    <button id="install" hidden>להתקין כאפליקציה</button>
+    <button id="openAbout">על האפליקציה</button>
+  </nav>
+</main>
+
+<main id="play" hidden>
+  <header class="bar">
+    <button class="round" data-home aria-label="לדף הראשון"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7M6.5 10v9.5h11V10"/></svg></button>
+    <span class="name">כאן כותבים</span>
+    <span class="score" id="scoreBox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.2 6.1-5.5-3-5.5 3 1.2-6.1-4.5-4.2 6.1-.8z"/></svg><b id="score">0</b><span class="sr">מילים נכונות</span></span>
+  </header>
+
+  <div class="page">
+    <div class="levels">
+      <button id="easier" class="step">יותר קל</button>
+      <div class="meter"><b id="levelName"></b><div class="dots" id="dots" aria-hidden="true"></div></div>
+      <button id="harder" class="step">יותר קשה</button>
+    </div>
+    <p class="nudge" id="nudge" role="status"></p>
+
+    <div class="listen">
+      <button id="withSentence" class="pill">עם המשפט</button>
+      <button id="speak" aria-label="להשמיע את המילה שוב"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M3.5 9.2h3.8L12.5 5v14l-5.2-4.2H3.5z"/><path d="M15.6 9.1a4.2 4.2 0 0 1 0 5.8M18.2 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
+      <button id="slow" class="pill">לאט</button>
+    </div>
+
+    <h2 class="ask" id="ask" aria-live="polite"></h2>
+    <div id="answer"></div>
+    <div id="notes" aria-live="polite"></div>
+    <div class="actions">
+      <button id="go" class="go"></button>
+      <button id="alt" class="plain"></button>
+    </div>
+  </div>
+
+  <div id="keys" dir="ltr"></div>
+</main>
+
+<main id="list" hidden>
+  <header class="bar">
+    <button class="round" data-home aria-label="לדף הראשון"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7M6.5 10v9.5h11V10"/></svg></button>
+    <span class="name">מילים לחזרה</span>
+    <span class="round"></span>
+  </header>
+  <div class="page read">
+    <p>אלה מילים שטעיתם בהן. אחרי שכותבים מילה נכון פעמיים, היא יורדת מהרשימה.</p>
+    <button id="practise" class="go">לתרגל אותן עכשיו</button>
+    <ul id="missed"></ul>
+  </div>
+</main>
+
+<main id="about" hidden>
+  <header class="bar">
+    <button class="round" data-home aria-label="לדף הראשון"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7M6.5 10v9.5h11V10"/></svg></button>
+    <span class="name">על האפליקציה</span>
+    <span class="round"></span>
+  </header>
+  <div class="page read">
+    <p><b id="howMany"></b></p>
+    <h2>איך כותבים כאן</h2>
+    <p>אפשר לכתוב במקלדת של המחשב או באותיות שעל המסך. במקלדת אין צורך לעבור לעברית. <b>Enter</b> בודק וממשיך, ו<b>רווח</b> משמיע את המילה שוב.</p>
+    <p>גם כתיב מלא וגם כתיב חסר נחשבים נכונים. אחרי תשובה בכתיב חסר רואים גם את הכתיב המלא, לפי כללי האקדמיה ללשון העברית.</p>
+    <h2>הקול</h2>
+    <p>את המילים והמשפטים מקריא קול של מחשב, לא אדם. אם מילה נשמעת לא ברור, כדאי ללחוץ על "לאט" או על "עם המשפט".</p>
+    <h2>פרטיות</h2>
+    <p>ההתקדמות נשמרת רק במכשיר הזה. שום דבר לא נשלח ואין פרסומות.</p>
+    <button id="reset" class="plain">למחוק את ההתקדמות במכשיר הזה</button>
+    <h2>תודות</h2>
+    <p>הקול: <a href="https://bluetts.com">BlueTTS</a> (רישיון MIT), לפי דוגמת קול מהאוסף <a href="https://www.openslr.org/141/">LibriTTS-R</a> (רישיון CC BY 4.0). הגופנים: Rubik ו־Gveret Levin (רישיון OFL).</p>
+  </div>
+</main>
+
+<script src="words.js"></script>
+<script src="spell.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
