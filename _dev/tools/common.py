@@ -94,9 +94,11 @@ def load_spoken():
 
     out = []
     for w in load_words():
-        say = fixes['words'].get(w['word']) or fixed(w['word'])
-        if say and w['level'] >= 7 and w['word'].endswith('יות') and say.endswith('ijˈot'):
-            say = say[:-3] + 'ˈut'                                  # קיצוניות and the like are not plurals
+        say = fixes['words'].get(w['word'])
+        if not say:
+            say = fixed(w['word'])
+            if say and w['level'] >= 7 and w['word'].endswith('יות') and say.endswith('ijˈot'):
+                say = say[:-3] + 'ˈut'                              # קיצוניות and the like are not plurals
         out.append(dict(w, say=say, say_sentence=fixed(w['sentence'])))
     return out
 

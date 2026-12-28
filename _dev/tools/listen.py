@@ -2,15 +2,18 @@
   listen.py words|sentences [processes]    listens to what was not checked yet, writes voice/heard.json
   listen.py report words|sentences         prints the recordings that sound different from the text
   listen.py alone words|sentences          listens again to those, each one with silence around it
+  listen.py letters words|sentences        prints words that were heard with other letters than the text
 Needs faster-whisper, ffmpeg and the ivrit-ai turbo model (folder in WHISPER). About 1 s for each recording.
 
-Only the skeleton of consonants is compared, because words that sound the same are written in different ways.
+The report compares only the skeleton of consonants, because words that sound the same are written in different ways.
+So it misses wrong vowels: "letters" finds many of those (קוראים heard for קורים), next to many good recordings.
 A line in the report is not always a bad recording. After judging one as good, add its name to voice/heard_ok.json.
 For a bad one: correct its pronunciation in voice/fixes.json, or give it another seed in voice/seeds.json."""
 import re
 import subprocess
 import sys
 import time
+from difflib import SequenceMatcher
 from multiprocessing import Pool
 
 from common import VOICE, bare, clip, clip_file, load_spoken, read_json, setting, write_json
@@ -43,6 +46,22 @@ def differences(kind):
             if d:
                 out.append((d / max(1, len(bones(text))), r['level'], text, say, heard[name], name))
     return sorted(out, key=lambda x: (-x[0], x[1]))
+
+
+def other_letters(kind):
+    """The words that were heard with other letters, not counting ו and י."""
+    heard, fine, out = read_json(HEARD, {}), set(read_json(FINE, [])), []
+    plain = str.maketrans('', '', 'וי ')
+    for r in load_spoken():
+        say, text = (r['say'], r['word']) if kind == 'words' else (r['say_sentence'], r['sentence'])
+        if clip(say) not in heard or clip(say) in fine:
+            continue
+        a, b = bare(text).split(), bare(heard[clip(say)]).split()
+        for op, i, j, k, l in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+            was, now = ' '.join(a[i:j]), ' '.join(b[k:l])
+            if op != 'equal' and was.translate(plain) != now.translate(plain):
+                out.append((r['level'], was, now, say, text))
+    return out
 
 
 def start(folder):
@@ -94,7 +113,11 @@ def groups(names, gap):
 
 
 if __name__ == '__main__':
-    mode, kind = (sys.argv[1], sys.argv[2]) if sys.argv[1] in ('report', 'alone') else ('new', sys.argv[1])
+    mode, kind = (sys.argv[1], sys.argv[2]) if sys.argv[1] in ('report', 'alone', 'letters') else ('new', sys.argv[1])
+    if mode == 'letters':
+        for level, was, now, say, text in other_letters(kind):
+            print(f'L{level:<2} {was} > {now} | {say}' + (f' | {text}' if kind == 'sentences' else ''))
+        sys.exit()
     if mode != 'report':
         heard = read_json(HEARD, {})
         if mode == 'alone':

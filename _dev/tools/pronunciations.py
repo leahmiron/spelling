@@ -3,16 +3,42 @@
   pronunciations.py sentences 1,2,3    the pronunciation of each sentence
   pronunciations.py compare            words that sound different alone and inside their sentence
   pronunciations.py fit                words whose letters and sounds do not go together
+  pronunciations.py variants           the same written word, said differently in different places
+  pronunciations.py attached           words with ה, ב and so on attached that do not end like the word alone
+The last two list many good ones (words with two readings), and still find mistakes that the others miss.
 Corrections go into voice/fixes.json: "words" replaces the pronunciation of a word, "sub" is a search and replace."""
 import re
 import sys
+from collections import defaultdict
 
-from common import bare, holds, load_spoken
+from common import PREFIX, bare, holds, load_spoken
 from spelling_sounds import line_up
 
 
 def no_marks(p):
     return re.sub(r'[.,!?;:"]', '', p)
+
+
+def said(R):
+    """Every written word of the lists and of the sentences: {word: {pronunciation: [where]}}. Without ʔ."""
+    out = defaultdict(lambda: defaultdict(list))
+    for r in R:
+        out[bare(r['word'])][r['say'].replace('ʔ', '')].append('the word itself')
+        tokens, sounds = bare(r['sentence']).split(), no_marks(r['say_sentence']).replace('ʔ', '').split()
+        if len(tokens) == len(sounds):
+            for token, p in zip(tokens, sounds):
+                out[token][p].append(r['sentence'])
+    return out
+
+
+def ends_like(p, alone):
+    """Does `p` end with the sounds and the stress of `alone`? ב, כ and פ may be soft after an attached letter."""
+    soft = {'b': 'v', 'k': 'χ', 'p': 'f'}
+    a, b = alone.replace('ˈ', ''), p.replace('ˈ', '')
+    if len(b) < len(a) or b[len(b) - len(a) + 1:] != a[1:]:
+        return False
+    first = b[len(b) - len(a)]
+    return soft.get(first, first) == soft.get(a[0], a[0]) and p[::-1].find('ˈ') == alone[::-1].find('ˈ')
 
 
 kind = sys.argv[1]
@@ -55,4 +81,19 @@ elif kind == 'fit':
             if price >= 1.3:
                 n += 1
                 print(r['level'], text, p, round(price, 1), '|', r['sentence'])
+    print(n, 'to look at')
+elif kind == 'variants':
+    for token, ways in sorted(said(R).items()):
+        if len(ways) > 1:
+            n += 1
+            print(token, ' | '.join(f'{p} ({len(at)}: {at[-1]})' for p, at in ways.items()))
+    print(n, 'to look at')
+elif kind == 'attached':
+    known = said(R)
+    for token, ways in known.items():
+        alone = [token[k:] for k in (1, 2) if len(token) > k + 1 and set(token[:k]) <= set(PREFIX) and token[k:] in known]
+        for p, at in ways.items():
+            if alone and not any(ends_like(p, q) for w in alone for q in known[w]):
+                n += 1
+                print(token, p, '|', ' / '.join(f"{w} {', '.join(known[w])}" for w in alone), '|', at[-1])
     print(n, 'to look at')

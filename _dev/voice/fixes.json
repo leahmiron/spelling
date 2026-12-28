@@ -1,24 +1,986 @@
 {
- "sub": [
-  ["lanˈu","lˈanu"],["tsfaʁdeʔˈa","tsfaʁdˈea"],["ʃoʔˈal\\b","ʃuʔˈal"],["\\bzbʁˈa|zˈabʁa","zˈebʁa"],["tˈoki","tˈuki"],["milaff?e?fˈon|milaffˈon","melafefˈon"],
-  ["kˈeveʃ lavˈan","kˈeves lavˈan"],["^pˈaʁa ","paʁˈa "],["dvˈoʁa","dvoʁˈa"],["ʔˈetsba","ʔetsbˈa"],["sanˈaj","snaʔˈi"],["mimadˈuza","mimedˈuza"],
-  ["kˈanɡ[ou]ʁo","kˈenɡuʁu"],["χilzˈon","χilazˈon"],["lˈetaʔa","letaʔˈa"],["haχavʁˈa ʃelˈi","haχaveʁˈa ʃelˈi"],["([hl])alitsˈan","\\1alejtsˈan"],["ʁuχsˈan","ʁoχsˈan"],
-  ["mˈiʃu","mˈiʃehu"],["mˈaʃu","mˈaʃehu"],["benehˈem","bejnejhˈem"],["χeɡˈav","χaɡˈav"],["letoχˈi jˈeʃ makˈoʁ","letˈuki jˈeʃ makˈoʁ"],["mutˈaχat","motˈaχat"],
-  ["patʁozˈilja","petʁozˈilja"],["halˈaχnu ʔalehˈem","halˈaχnu ʔelejhˈem"],["ʃamˈaʁnu ʔalehˈem","ʃamˈaʁnu ʔalejhˈem"],["meχijˈot","meχiʔˈot"],["dodˈa ʃelˈi","dˈoda ʃelˈi"],
-  ["ʃaʁa?vʁˈav","ʃʁavʁˈav"],["venisˈo","venasˈu"],["ʔabatipˈus","ʔavtipˈus"],["ʔomdˈan","ʔumdˈan"],["ɡvˈoha","ɡvohˈa"],["χʁonolˈoɡi","kʁonolˈoɡi"],
-  ["stʁatˈip|stʁˈaʔutip","steʁeʔotˈip"],["ʔotˈopja","ʔutˈopja"],["ʔamatalˈa","ʔamatlˈa"],["ʔeksi?jˈoma","ʔaksjˈoma"],["tʁˈonja","tʁˈunja"],["jomʁˈa","jumʁˈa"],["kivanˈon","kivnˈun"],
-  ["lekˈoni","lakˈoni"],["meh[ei]manˈut","mehejmanˈut"],["miʃʔelˈa","miʃʔalˈa"],["ʔaʁtilˈaj","ʔaʁtilaʔˈi"],["ploʁalˈizm","pluʁalˈizm"],["klˈiʃa","kliʃaʔˈa"],["lemuzikˈa","lemˈuzika"],["sobjekt","subjekt"],
-  ["ɡinonˈim","ɡinunˈim"],["jeʁˈeaχ","jaʁˈeaχ"],["koʁˈim bapinˈa","kuʁˈim bapinˈa"],["ʁˈiba ʔˈal halˈeχem","ʁibˈa ʔˈal halˈeχem"]
- ],
- "words": {
-  "ירח":"jaʁˈeaχ","נמלה":"nemalˈa","פה":"pˈe","חברה":"χaveʁˈa","שם":"ʃˈem","חום":"χˈum","ישן":"jaʃˈen","שר":"ʃˈaʁ","איפה":"ʔˈejfo","מורה":"moʁˈa",
-  "מחק":"mˈaχak","מלפפון":"melafefˈon","מרק":"maʁˈak","מדבר":"midbˈaʁ","מלכה":"malkˈa","דוד":"dˈod","רעב":"ʁaʔˈev","משחקים":"mesaχakˈim","חבל":"χˈevel",
-  "אפרסק":"ʔafaʁsˈek","ריבה":"ʁibˈa","עטלף":"ʔatalˈef","מדוזה":"medˈuza","חילזון":"χilazˈon","לטאה":"letaʔˈa","שמחה":"smeχˈa","שני":"ʃenˈi","רעם":"ʁˈaʔam","מגלשה":"maɡleʃˈa",
-  "משקפת":"miʃkˈefet","קלמר":"kalmˈaʁ","הכתבה":"haχtavˈa","מגבעת":"miɡbˈaʔat","רוכסן":"ʁoχsˈan","אליה":"ʔelˈeha","חצי":"χatsˈi","ביניהם":"bejnejhˈem",
-  "מפה":"mapˈa","בצורת":"batsˈoʁet","מחזור":"miχzˈuʁ","חרק":"χˈeʁek","חגב":"χaɡˈav","סופר":"sofˈeʁ","מעבדה":"maʔabadˈa",
-  "חברות":"χaveʁˈut","החלטתי":"heχlˈateti","לעולם":"leʔolˈam","במה":"bamˈa","מקהלה":"makhelˈa","מחיאות":"meχiʔˈot","אליהם":"ʔelejhˈem","עליהם":"ʔalejhˈem",
-  "שרברב":"ʃʁavʁˈav","תשבץ":"taʃbˈets","אלגברה":"ʔalɡˈebʁa","ספרות":"sifʁˈut","פועל":"pˈoʔal","נשוא":"nasˈu","הברה":"havaʁˈa","אישיות":"ʔiʃijˈut","שטחי":"ʃitχˈi",
-  "ארכאולוגיה":"ʔaʁχeʔolˈoɡja","ביורוקרטיה":"bijuʁokʁˈatja","בלעדי":"bilʔadˈi","הגינות":"haɡinˈut","היסוס":"hisˈus","מורכבות":"muʁkavˈut","סובייקטיבי":"subjektˈivi","סטראוטיפ":"steʁeʔotˈip",
-  "אומדן":"ʔumdˈan","אבטיפוס":"ʔavtipˈus","זוטה":"zutˈa","חרטה":"χaʁatˈa","מהימנות":"mehejmanˈut","מליצי":"melitsˈi","מתודי":"metodˈi","נחיתות":"neχitˈut","ניצול":"nitsˈul","לקוני":"lakˈoni","דיסקרטיות":"diskʁˈetijut"
- }
+"sub": [
+[
+"lanˈu",
+"lˈanu"
+],
+[
+"tsfaʁdeʔˈa",
+"tsfaʁdˈea"
+],
+[
+"ʃoʔˈal\\b",
+"ʃuʔˈal"
+],
+[
+"\\bzbʁˈa|zˈabʁa",
+"zˈebʁa"
+],
+[
+"tˈoki",
+"tˈuki"
+],
+[
+"milaff?e?fˈon|milaffˈon",
+"melafefˈon"
+],
+[
+"kˈeveʃ lavˈan",
+"kˈeves lavˈan"
+],
+[
+"^pˈaʁa ",
+"paʁˈa "
+],
+[
+"dvˈoʁa",
+"dvoʁˈa"
+],
+[
+"ʔˈetsba",
+"ʔetsbˈa"
+],
+[
+"sanˈaj",
+"snaʔˈi"
+],
+[
+"mimadˈuza",
+"mimedˈuza"
+],
+[
+"kˈanɡ[ou]ʁo",
+"kˈenɡuʁu"
+],
+[
+"χilzˈon",
+"χilazˈon"
+],
+[
+"lˈetaʔa",
+"letaʔˈa"
+],
+[
+"haχavʁˈa ʃelˈi",
+"haχaveʁˈa ʃelˈi"
+],
+[
+"([hl])alitsˈan",
+"\\1alejtsˈan"
+],
+[
+"ʁuχsˈan",
+"ʁoχsˈan"
+],
+[
+"mˈiʃu",
+"mˈiʃehu"
+],
+[
+"mˈaʃu",
+"mˈaʃehu"
+],
+[
+"benehˈem",
+"bejnejhˈem"
+],
+[
+"χeɡˈav",
+"χaɡˈav"
+],
+[
+"letoχˈi jˈeʃ makˈoʁ",
+"letˈuki jˈeʃ makˈoʁ"
+],
+[
+"mutˈaχat",
+"motˈaχat"
+],
+[
+"patʁozˈilja",
+"petʁozˈilja"
+],
+[
+"halˈaχnu ʔalehˈem",
+"halˈaχnu ʔelejhˈem"
+],
+[
+"ʃamˈaʁnu ʔalehˈem",
+"ʃamˈaʁnu ʔalejhˈem"
+],
+[
+"meχijˈot",
+"meχiʔˈot"
+],
+[
+"dodˈa ʃelˈi",
+"dˈoda ʃelˈi"
+],
+[
+"ʃaʁa?vʁˈav",
+"ʃʁavʁˈav"
+],
+[
+"venisˈo",
+"venasˈu"
+],
+[
+"ʔabatipˈus",
+"ʔavtipˈus"
+],
+[
+"ʔomdˈan",
+"ʔumdˈan"
+],
+[
+"ɡvˈoha",
+"ɡvohˈa"
+],
+[
+"χʁonolˈoɡi",
+"kʁonolˈoɡi"
+],
+[
+"stʁatˈip|stʁˈaʔutip",
+"steʁeʔotˈip"
+],
+[
+"ʔotˈopja",
+"ʔutˈopja"
+],
+[
+"ʔamatalˈa",
+"ʔamatlˈa"
+],
+[
+"ʔeksi?jˈoma",
+"ʔaksjˈoma"
+],
+[
+"tʁˈonja",
+"tʁˈunja"
+],
+[
+"jomʁˈa",
+"jumʁˈa"
+],
+[
+"kivanˈon",
+"kivnˈun"
+],
+[
+"lekˈoni",
+"lakˈoni"
+],
+[
+"meh[ei]manˈut",
+"mehejmanˈut"
+],
+[
+"miʃʔelˈa",
+"miʃʔalˈa"
+],
+[
+"ʔaʁtilˈaj",
+"ʔaʁtilaʔˈi"
+],
+[
+"ploʁalˈizm",
+"pluʁalˈizm"
+],
+[
+"klˈiʃa",
+"kliʃaʔˈa"
+],
+[
+"lemuzikˈa",
+"lemˈuzika"
+],
+[
+"sobjekt",
+"subjekt"
+],
+[
+"ɡinonˈim",
+"ɡinunˈim"
+],
+[
+"jeʁˈeaχ",
+"jaʁˈeaχ"
+],
+[
+"koʁˈim bapinˈa",
+"kuʁˈim bapinˈa"
+],
+[
+"ʁˈiba ʔˈal halˈeχem",
+"ʁibˈa ʔˈal halˈeχem"
+],
+[
+"haɡˈuf bemˈajim",
+"haɡˈuf bamˈajim"
+],
+[
+"kakˈaʔu",
+"kakˈaʔo"
+],
+[
+"(?<!si)puʁˈim\\b",
+"pˈuʁim"
+],
+[
+"kisaʔˈot",
+"kisʔˈot"
+],
+[
+"ʃʔuʔˈit",
+"ʃeʔuʔˈit"
+],
+[
+"ʁˈeχev levˈen",
+"ʁˈeχev lavˈan"
+],
+[
+"leχajˈam ʔadumˈot",
+"leχajˈajim ʔadumˈot"
+],
+[
+"miʃˈemeʃ",
+"mˈiʃmeʃ"
+],
+[
+"ma[tʔ]+ˈ?ʔˈen\\b|mitʔˈen\\b",
+"mitʔˈan"
+],
+[
+"hapijˈa hiɡʃˈima",
+"hafˈeja hiɡʃˈima"
+],
+[
+"ɡufjˈa",
+"ɡufijˈa"
+],
+[
+"χaʁˈak zaʔˈiʁ",
+"χˈeʁek zaʔˈiʁ"
+],
+[
+"miχsˈa\\b",
+"miχsˈe"
+],
+[
+"mimtʁˈa",
+"mamteʁˈa"
+],
+[
+"meʁˈuts",
+"meʁˈots"
+],
+[
+"ʔemtsˈa\\b",
+"ʔˈemtsa"
+],
+[
+"tχinˈa",
+"tχˈina"
+],
+[
+"tsaʁʔˈa",
+"tsiʁʔˈa"
+],
+[
+"sˈenteʁ",
+"santˈeʁ"
+],
+[
+"koʔˈela",
+"koʔˈala"
+],
+[
+"tsinˈon",
+"tsnˈon"
+],
+[
+"ʔikˈaʁ χeʁˈeʃ",
+"ʔikˈaʁ χaʁˈaʃ"
+],
+[
+"hadijunˈa",
+"hadijˈuna"
+],
+[
+"halijtsˈan",
+"halejtsˈan"
+],
+[
+"χetsˈav",
+"χatsˈav"
+],
+[
+"hakˈabel",
+"hakˈevel"
+],
+[
+"tiɡˈenu",
+"tiɡˈanu"
+],
+[
+"hamalχijˈa",
+"hamilχijˈa"
+],
+[
+"mitsnˈaaχ",
+"matsnˈeaχ"
+],
+[
+"ʔalmoɡˈim",
+"ʔalmuɡˈim"
+],
+[
+"mehamaʁʔˈe",
+"mehamiʁʔˈe"
+],
+[
+"baʁaχbˈal",
+"baʁakˈevel"
+],
+[
+"ʃebˈolet",
+"ʃibˈolet"
+],
+[
+"kivˈuj lesalˈat",
+"kˈivi lesalˈat"
+],
+[
+"^ʔˈat ɡadˈol",
+"ʔˈajit ɡadˈol"
+],
+[
+"ʃaʁafʁˈaf",
+"ʃʁafʁˈaf"
+],
+[
+"beʔoʁɡˈan",
+"beʔˈoʁɡan"
+],
+[
+"ledaʔaɡˈa",
+"ledeʔaɡˈa"
+],
+[
+"ʔaχʁˈaj ʔˈal",
+"ʔaχʁaʔˈi ʔˈal"
+],
+[
+"ʔafʁikˈa",
+"ʔˈafʁika"
+],
+[
+"ʔejʁopˈa",
+"ʔejʁˈopa"
+],
+[
+"fˈebʁuʁ\\b",
+"fˈebʁuʔaʁ"
+],
+[
+"novembˈeʁ",
+"novˈembeʁ"
+],
+[
+"bekislˈa",
+"bekislˈev"
+],
+[
+"pˈistuk",
+"fˈistuk"
+],
+[
+"dʒˈaχnon",
+"dʒˈaχnun"
+],
+[
+"bˈaʁdles",
+"baʁdelˈas"
+],
+[
+"kaʁsˈul",
+"kaʁsˈol"
+],
+[
+"matsˈok\\b",
+"matsˈuk"
+],
+[
+"maχboʔˈim",
+"maχavoʔˈim"
+],
+[
+"hamuzikˈa",
+"hamˈuzika"
+],
+[
+"nˈaχati",
+"nˈaχti"
+],
+[
+"lameʔoʁˈa",
+"lameʔuʁˈa"
+],
+[
+"ʔavzˈam",
+"ʔavzˈem"
+],
+[
+"hajitsˈu\\b",
+"hajetsˈu"
+],
+[
+"jaχasˈim",
+"jeχasˈim"
+],
+[
+"hakatˈiv bamilˈon",
+"haktˈiv bamilˈon"
+],
+[
+"hatadiʁˈut",
+"hatediʁˈut"
+],
+[
+"ʔaklˈiptus",
+"ʔekalˈiptus"
+],
+[
+"ɡadelˈa\\b",
+"ɡadlˈa"
+],
+[
+"ʔonivˈeʁsita",
+"ʔunivˈeʁsita"
+],
+[
+"baʔaleχsˈon",
+"baʔalaχsˈon"
+],
+[
+"hablutˈa",
+"habalutˈa"
+],
+[
+"diɡʁˈama",
+"diʔaɡʁˈama"
+],
+[
+"heʔatˈek",
+"heʔetˈek"
+],
+[
+"kʁomozˈom jˈeʃ ɡanˈim",
+"kʁomozˈom jˈeʃ ɡˈenim"
+],
+[
+"muznˈajim",
+"moznˈajim"
+],
+[
+"hˈu meʃuʃˈa",
+"hˈu meʃuʃˈe"
+],
+[
+"ʔazˈeʁ\\b",
+"ʔazˈaʁ"
+],
+[
+"ʔoniveʁsˈali",
+"ʔuniveʁsˈali"
+],
+[
+"ʁeflˈeks",
+"ʁˈefleks"
+],
+[
+"tokpanˈut",
+"tokfanˈut"
+],
+[
+"habiʁbˈuʁ",
+"habaʁbˈuʁ"
+],
+[
+"ʔevˈa\\b",
+"ʔejvˈa"
+],
+[
+"ʔejmtanˈi",
+"ʔejmetanˈi"
+],
+[
+"habvuʔˈa",
+"habavuʔˈa"
+],
+[
+"ɡimlonˈi",
+"ɡamlonˈi"
+],
+[
+"ɡʁutˈa\\b",
+"ɡʁutaʔˈa"
+],
+[
+"milkaχˈajim",
+"melkaχˈajim"
+],
+[
+"snonijˈot",
+"snunijˈot"
+],
+[
+"ʃti leʔˈot",
+"ʃti leʔˈut"
+],
+[
+"nasˈoʁet",
+"nesˈoʁet"
+],
+[
+"plˈuma",
+"plumˈa"
+],
+[
+"piʁɡˈud",
+"paʁɡˈod"
+],
+[
+"ʃemamˈon",
+"ʃimamˈon"
+],
+[
+"toɡˈa\\b",
+"tuɡˈa"
+],
+[
+"savlˈanut",
+"savlanˈut"
+],
+[
+"sovlˈanut",
+"sovlanˈut"
+],
+[
+"ʁaʃlˈanut",
+"ʁaʃlanˈut"
+],
+[
+"ʔaksˈadʁa",
+"ʔaχsadʁˈa"
+],
+[
+"ʔatstʁˈobel",
+"ʔitstʁubˈal"
+],
+[
+"jokʁatˈi",
+"jukʁatˈi"
+],
+[
+"haʃˈelat",
+"haʃalˈat"
+],
+[
+"panˈenu jamˈina",
+"panˈinu jamˈina"
+],
+[
+"ʃˈel haktavˈa",
+"ʃˈel hakatavˈa"
+],
+[
+"mipˈo hˈi hafʃatˈa",
+"mapˈa hˈi hafʃatˈa"
+],
+[
+"ʃenifteχˈa",
+"ʃeniftχˈa"
+],
+[
+"lamiχzˈoʁ ʔaltˈa",
+"lamiχzˈuʁ ʔaltˈa"
+],
+[
+"nimsˈa mahˈeʁ",
+"nemasˈa mahˈeʁ"
+],
+[
+"\\bχajfˈa\\b",
+"χejfˈa"
+],
+[
+"haɡamalˈim",
+"haɡmalˈim"
+],
+[
+"ʔaʁmˈon beχˈol",
+"ʔaʁmˈon baχˈol"
+],
+[
+"hinˈafnu",
+"henˈafnu"
+],
+[
+"\\bɡadˈat\\b",
+"ɡdˈat"
+],
+[
+"lesaʔudˈa",
+"laseʔudˈa"
+],
+[
+"ʔˈal haʔalˈa\\b",
+"ʔˈal haʔalˈe"
+],
+[
+"kiʃkˈaʃ",
+"kiʃkˈeʃ"
+],
+[
+"\\bleʃanˈu\\b",
+"lˈaʃnu"
+],
+[
+"\\bɡavˈati\\b",
+"ɡavˈahti"
+],
+[
+"\\bduvˈim\\b",
+"dubˈim"
+],
+[
+"\\bkatvˈu sifʁˈa",
+"kitvˈu sifʁˈa"
+],
+[
+"kˈeva mˈi\\b",
+"kavˈa mˈi"
+],
+[
+"hametʔamˈelet",
+"hamitʔamˈelet"
+],
+[
+"botnˈaj",
+"botanˈaj"
+],
+[
+"tˈeʁas",
+"tˈiʁas"
+],
+[
+"kipˈud\\b",
+"kipˈod"
+],
+[
+"χanuχijˈa",
+"χanukijˈa"
+],
+[
+"χaɡuʁˈa\\b",
+"χaɡoʁˈa"
+],
+[
+"tafʔoʁˈa",
+"tafʔuʁˈa"
+],
+[
+"ʔaʁsˈel",
+"ʔaʁsˈal"
+],
+[
+"moχʁotˈajim",
+"moχʁatˈajim"
+],
+[
+"ʔavzˈem",
+"ʔavzˈam"
+],
+[
+"dlikˈa\\b",
+"dlekˈa"
+],
+[
+"taltalˈa\\b",
+"taltelˈa"
+],
+[
+"bemaʔaʁbˈolet",
+"bameʔaʁbˈolet"
+],
+[
+"\\bmaʔaʁbˈolet",
+"meʔaʁbˈolet"
+],
+[
+"maʃʁukˈit",
+"maʃʁokˈit"
+],
+[
+"moχʁatˈajim",
+"moχoʁatˈajim"
+],
+[
+"zohamˈa",
+"zuhamˈa"
+],
+[
+"kʁˈov\\b",
+"kʁˈuv"
+],
+[
+"janʃˈof\\b",
+"janʃˈuf"
+],
+[
+"kˈoskus",
+"kˈuskus"
+],
+[
+"kaʔaʁˈa\\b",
+"keʔaʁˈa"
+],
+[
+"\\bʔetsˈel\\b",
+"ʔˈetsel"
+]
+],
+"words": {
+"אבזם": "ʔavzˈam",
+"אבטיפוס": "ʔavtipˈus",
+"אוכל": "ʔoχˈel",
+"אומדן": "ʔumdˈan",
+"אוניברסיטה": "ʔunivˈeʁsita",
+"אוניברסלי": "ʔuniveʁsˈali",
+"אחראי": "ʔaχʁaʔˈi",
+"אטום": "ʔatˈum",
+"אייל": "ʔajˈal",
+"אייר": "ʔijˈaʁ",
+"אימתני": "ʔejmetanˈi",
+"איפה": "ʔˈejfo",
+"אירופה": "ʔejʁˈopa",
+"אישיות": "ʔiʃijˈut",
+"אכסדרה": "ʔaχsadʁˈa",
+"אלגברה": "ʔalɡˈebʁa",
+"אליה": "ʔelˈeha",
+"אליהם": "ʔelejhˈem",
+"אלכסון": "ʔalaχsˈon",
+"אמצע": "ʔˈemtsa",
+"אפרורי": "ʔafʁuʁˈi",
+"אפריקה": "ʔˈafʁika",
+"אפרסק": "ʔafaʁsˈek",
+"אצטרובל": "ʔitstʁubˈal",
+"אקליפטוס": "ʔekalˈiptus",
+"ארכאולוגיה": "ʔaʁχeʔolˈoɡja",
+"בבואה": "bavuʔˈa",
+"בוכה": "boχˈe",
+"ביורוקרטיה": "bijuʁokʁˈatja",
+"ביניהם": "bejnejhˈem",
+"בלוטה": "balutˈa",
+"בליל": "blˈil",
+"בלמים": "blamˈim",
+"בלעדי": "bilʔadˈi",
+"במאי": "bamˈaj",
+"במה": "bamˈa",
+"בצורת": "batsˈoʁet",
+"ברדלס": "baʁdelˈas",
+"ג'חנון": "dʒˈaχnun",
+"גאה": "ɡeʔˈa",
+"גוזמה": "ɡuzmˈa",
+"גופייה": "ɡufijˈa",
+"גורים": "ɡuʁˈim",
+"גילה": "ɡilˈa",
+"גמלוני": "ɡamlonˈi",
+"גרגרן": "ɡaʁɡeʁˈan",
+"גרוטאה": "ɡʁutaʔˈa",
+"דוד": "dˈod",
+"דוכיפת": "duχifˈat",
+"דיונה": "dijˈuna",
+"דיסקרטיות": "diskʁˈetijut",
+"דלעת": "dlˈaʔat",
+"דרומה": "daʁˈoma",
+"הברה": "havaʁˈa",
+"הגינות": "haɡinˈut",
+"הדלקתי": "hidlˈakti",
+"החלטתי": "heχlˈateti",
+"היסוס": "hisˈus",
+"היסטוריון": "histoʁjˈon",
+"הכתבה": "haχtavˈa",
+"המסה": "hamasˈa",
+"המראה": "hamʁaʔˈa",
+"הססנות": "hasesanˈut",
+"העתק": "heʔetˈek",
+"הפרש": "hefʁˈeʃ",
+"הרכב": "heʁkˈev",
+"השלמה": "haʃlamˈa",
+"השתוללות": "hiʃtolelˈut",
+"ותרנות": "vatʁanˈut",
+"זוהר": "zohˈeʁ",
+"זוטה": "zutˈa",
+"זקנה": "zkenˈa",
+"זר": "zˈeʁ",
+"חבל": "χˈevel",
+"חברה": "χaveʁˈa",
+"חברות": "χaveʁˈut",
+"חגב": "χaɡˈav",
+"חולד": "χˈoled",
+"חום": "χˈum",
+"חילזון": "χilazˈon",
+"חלחלה": "χalχalˈa",
+"חלק": "χalˈak",
+"חצי": "χatsˈi",
+"חרטה": "χaʁatˈa",
+"חרק": "χˈeʁek",
+"טלטלה": "taltelˈa",
+"יבוא": "jevˈu",
+"יומיים": "jomˈajim",
+"יוקרה": "jukʁˈa",
+"יוקרתי": "jukʁatˈi",
+"ילדות": "jeladˈot",
+"ירח": "jaʁˈeaχ",
+"ישן": "jaʃˈen",
+"כבל": "kˈevel",
+"כלבלב": "klavlˈav",
+"כלי": "klˈi",
+"כסלו": "kislˈev",
+"לאות": "leʔˈut",
+"לביבה": "levivˈa",
+"לחיים": "leχajˈajim",
+"לטאה": "letaʔˈa",
+"לעולם": "leʔolˈam",
+"לקוני": "lakˈoni",
+"מאורה": "meʔuʁˈa",
+"מאפייה": "maʔafijˈa",
+"מבטא": "mivtˈa",
+"מגבעת": "miɡbˈaʔat",
+"מגוון": "miɡvˈan",
+"מגלשה": "maɡleʃˈa",
+"מדבר": "midbˈaʁ",
+"מדוזה": "medˈuza",
+"מדחום": "madχˈom",
+"מהימנות": "mehejmanˈut",
+"מוכר": "moχˈeʁ",
+"מוכרת": "moχˈeʁet",
+"מוצא": "motsˈe",
+"מורה": "moʁˈa",
+"מורכבות": "muʁkavˈut",
+"מזכירות": "mazkiʁˈut",
+"מחבואים": "maχavoʔˈim",
+"מחזור": "miχzˈuʁ",
+"מחיאות": "meχiʔˈot",
+"מחכה": "meχakˈa",
+"מחק": "mˈaχak",
+"מחרתיים": "moχoʁatˈajim",
+"מחשבון": "maχʃevˈon",
+"מחשבות": "maχʃavˈot",
+"מטאטא": "matatˈe",
+"מכסה": "miχsˈe",
+"מליצי": "melitsˈi",
+"מלכה": "malkˈa",
+"מלפפון": "melafefˈon",
+"מלקחיים": "melkaχˈajim",
+"ממטרה": "mamteʁˈa",
+"מסדרון": "misdeʁˈon",
+"מסרק": "masʁˈek",
+"מעבדה": "maʔabadˈa",
+"מפה": "mapˈa",
+"מצוק": "matsˈuk",
+"מצנח": "matsnˈeaχ",
+"מצפון": "matspˈun",
+"מקהלה": "makhelˈa",
+"מראה": "maʁʔˈa",
+"מרענן": "meʁaʔanˈen",
+"מרק": "maʁˈak",
+"משושה": "meʃuʃˈe",
+"משחקים": "mesaχakˈim",
+"משטח": "miʃtˈaχ",
+"משמש": "mˈiʃmeʃ",
+"משקפת": "miʃkˈefet",
+"משתלה": "maʃtelˈa",
+"מתודי": "metodˈi",
+"מתמיד": "matmˈid",
+"נובמבר": "novˈembeʁ",
+"נורה": "nuʁˈa",
+"נחיתות": "neχitˈut",
+"ניצול": "nitsˈul",
+"נמלה": "nemalˈa",
+"נסורת": "nesˈoʁet",
+"נרגן": "niʁɡˈan",
+"נשוא": "nasˈu",
+"נשחק": "nesaχˈek",
+"נשיא": "nasˈi",
+"סבלנות": "savlanˈut",
+"סובייקטיבי": "subjektˈivi",
+"סובלנות": "sovlanˈut",
+"סופר": "sofˈeʁ",
+"סטראוטיפ": "steʁeʔotˈip",
+"סנוניות": "snunijˈot",
+"סנטר": "santˈeʁ",
+"ספרות": "sifʁˈut",
+"עדין": "ʔadˈin",
+"עטלף": "ʔatalˈef",
+"עיט": "ʔˈajit",
+"עלה": "ʔalˈe",
+"עלטה": "ʔalatˈa",
+"עליהם": "ʔalejhˈem",
+"עמוס": "ʔamˈus",
+"עננות": "ʔananˈut",
+"ערימה": "ʔaʁemˈa",
+"ערכה": "ʔeʁkˈa",
+"פה": "pˈe",
+"פועל": "pˈoʔal",
+"פורים": "pˈuʁim",
+"פיה": "fˈeja",
+"פיסה": "pisˈa",
+"פיסטוק": "fˈistuk",
+"פלומה": "plumˈa",
+"פנים": "panˈim",
+"פרגוד": "paʁɡˈod",
+"צדף": "tsˈedef",
+"ציפית": "tsipˈit",
+"צלם": "tsalˈam",
+"צרעה": "tsiʁʔˈa",
+"קיווי": "kˈivi",
+"קלמר": "kalmˈaʁ",
+"קלסי": "klˈasi",
+"קקאו": "kakˈaʔo",
+"קרסול": "kaʁsˈol",
+"קרקור": "kiʁkˈuʁ",
+"ראשי": "ʁaʃˈi",
+"רוכסן": "ʁoχsˈan",
+"רזה": "ʁazˈe",
+"ריבה": "ʁibˈa",
+"רכבל": "ʁakˈevel",
+"רעב": "ʁaʔˈev",
+"רעם": "ʁˈaʔam",
+"רשלנות": "ʁaʃlanˈut",
+"שוחה": "soχˈe",
+"שטחי": "ʃitχˈi",
+"שכן": "ʃaχˈen",
+"שכפול": "ʃiχpˈul",
+"שלט": "ʃˈelet",
+"שם": "ʃˈem",
+"שמורה": "ʃmuʁˈa",
+"שמחה": "smeχˈa",
+"שני": "ʃenˈi",
+"שעועית": "ʃeʔuʔˈit",
+"שר": "ʃˈaʁ",
+"שרברב": "ʃʁavʁˈav",
+"שרפרף": "ʃʁafʁˈaf",
+"שתיל": "ʃtˈil",
+"תוגה": "tuɡˈa",
+"תוקפנות": "tokfanˈut",
+"תמימות": "tmimˈut",
+"תעלה": "teʔalˈa",
+"תקר": "tˈekeʁ",
+"תשבץ": "taʃbˈets"
+}
 }

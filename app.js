@@ -275,7 +275,7 @@
     $('notes').replaceChildren(...notes);
   }
   function sentence() {                            // the sentence, with the word in bold
-    const p = el('p', 'sent'), s = current.sentence, at = s.indexOf(current.word);
+    const p = el('p', 'sent'), s = current.sentence, at = Spell.place(s, current.word);
     if (at < 0) p.textContent = s;
     else p.append(s.slice(0, at), el('b', '', current.word), s.slice(at + current.word.length));
     return p;
@@ -394,7 +394,13 @@
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; $('install').hidden = false; });
   addEventListener('appinstalled', () => { $('install').hidden = true; });
   $('install').onclick = async () => { if (!installer) return; installer.prompt(); await installer.userChoice; installer = null; $('install').hidden = true; };
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    // The page opens from what is stored on the device, and a new version is fetched meanwhile. When it is ready, move to
+    // it at once, but only from the first page: never in the middle of a word.
+    const opened = navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (opened && !$('home').hidden) location.reload(); });
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
   // Once a level is opened, its recordings are stored in the background for use without internet.
   function keepLevel() {
     if (navigator.connection && navigator.connection.saveData) return;

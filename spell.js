@@ -145,7 +145,14 @@
     return out;
   }
 
-  const api = { check, explain, patterns, letters, leftOut };
+  // Where the word itself stands in its sentence, perhaps with letters such as ה or ב attached before it. Not simply
+  // the first place where its letters appear: in "אבא בא הביתה" the word בא is the second one. -1 if it is not there.
+  function place(sentence, word) {
+    const m = new RegExp(`(^|[^א-ת])[והבכלמש]*${word}(?![א-ת])`).exec(sentence);
+    return m ? m.index + m[0].length - word.length : -1;
+  }
+
+  const api = { check, explain, patterns, letters, leftOut, place };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Spell = api;
 })(typeof self !== 'undefined' ? self : this);

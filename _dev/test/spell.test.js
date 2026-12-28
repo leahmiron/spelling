@@ -1,6 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { check, explain, leftOut } = require('../../spell.js');
+const { readFileSync } = require('node:fs');
+const { check, explain, leftOut, place } = require('../../spell.js');
+const WORDS = new Function(readFileSync(require.resolve('../../words.js'), 'utf8') + 'return WORDS;')();
 const kinds = r => r.cells.map(c => c.kind).join(' ');
 const bad = r => r.cells.filter(c => !['ok', 'opt'].includes(c.kind)).map(c => `${c.w || '-'}>${c.r || '-'}`).join(' ');
 
@@ -59,6 +61,20 @@ test('explanations', () => {
 test('two separate swaps give two lines', () => {
   const r = check('בגדל', 'גבלד', []);
   assert.equal(explain(r.cells).length, 2);
+});
+test('the word is found in its sentence, not inside another word', () => {
+  assert.equal(place('אבא בא הביתה.', 'בא'), 4);
+  assert.equal(place('מהחלון רואים ים כחול.', 'ים'), 13);
+  assert.equal(place('הדבקתי את התמונה בדבק.', 'דבק'), 18);
+  assert.equal(place('הוותרנות שלו מנעה ריב.', 'ותרנות'), 2);
+  assert.equal(place("אכלתי סנדוויץ' בהפסקה.", "סנדוויץ'"), 6);
+  for (const [word, , text] of WORDS) assert.ok(place(text, word) >= 0, `${word}: ${text}`);
+});
+test('every accepted spelling in the bank is accepted', () => {
+  for (const [word, others] of WORDS) {
+    const list = others ? others.split('/') : [];
+    for (const t of [word, ...list]) assert.ok(check(t, word, list).ok, `${t} for ${word}`);
+  }
 });
 test('nothing written', () => {
   const r = check('', 'ראש', []);

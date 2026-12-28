@@ -7,14 +7,14 @@ code. GitHub Pages serves `main` as it is, so a push to `main` updates https://l
 ## What Leah decided (28 December 2026)
 
 - The Chromebook comes first, Android second. Text on screen is Hebrew only.
-- A free computer voice, recorded ahead of time. She chose the voice "sara".
+- A free computer voice, recorded ahead of time. Leah chose the voice "sara".
 - A short sentence after each word. Full and defective spelling are both right.
 - "Easier" and "harder" are buttons.
 - After a mistake: the child's word above the right word with the wrong letters marked, then the child writes it again.
 - No lists from parents or teachers, because there is no weekly dictation at school.
-- The size of the word bank matters most to her, so keep adding words.
+- The size of the word bank matters most, so keep adding words.
 
-The name "כאן כותבים" was my suggestion, after her maths site "כאן חשבון".
+The name "כאן כותבים" was my suggestion, after the maths site "כאן חשבון".
 
 ## Files
 
@@ -36,7 +36,7 @@ The name "כאן כותבים" was my suggestion, after her maths site "כאן �
 ```
 python3 _dev/tools/build.py                                   # new version number, or devices keep the old app
 node --test _dev/test/spell.test.js
-PLAYWRIGHT=/path/to/playwright node --test _dev/test/flow.test.cjs     # a real browser, about 40 seconds
+PLAYWRIGHT=/path/to/playwright node --test _dev/test/flow.test.cjs     # a real browser, about 20 seconds
 ```
 
 ## The word lists
@@ -66,8 +66,13 @@ huggingface.co: `notmax123/BlueV3-onnx` (voice and pronunciation) and `ivrit-ai/
 1. Add lines to `_dev/words/L??.txt`, then `python3 _dev/tools/check_words.py` (with the two dictionaries it also finds
    typing mistakes).
 2. `RENIKUD=…/frontend/renikud/model.onnx python _dev/tools/pronounce.py`
-3. **Read the new pronunciations** with `pronunciations.py words`, `sentences`, `compare` and `fit`. The machine is wrong
-   in about one word of 25, mostly in words with two readings and in stress. Correct them in `_dev/voice/fixes.json`.
+3. **Read the new pronunciations** with `pronunciations.py words` and `sentences`, then `compare`, `fit`, `variants` and
+   `attached`. The machine is wrong in about one word of 10, mostly in words with two readings and in stress. Correct
+   them in `_dev/voice/fixes.json`, and mind that a "sub" also changes the old words: before recording, see which old
+   recordings would be made again. Then run `wiktionary.py words` and `sentences`, which compare the pronunciations
+   with a dictionary that people wrote. It finds what nothing after it can: the recogniser writes o and u with the same
+   letter, so a wrong o or u in a recording looks right to it.
 4. `BLUE_MODEL=…/onnx BLUE_VOICE=…/voices/sara.json python _dev/tools/record.py`
-5. `WHISPER=… python _dev/tools/listen.py words`, then `sentences`. Read the report at the end.
+5. `WHISPER=… python _dev/tools/listen.py words`, then `sentences`. Read the report at the end, and also
+   `listen.py letters sentences`, which finds wrong vowels that the report misses.
 6. Build, test, commit, push.

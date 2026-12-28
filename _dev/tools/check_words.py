@@ -1,7 +1,7 @@
 """Checks the word lists. Usage: check_words.py [frequency list] [Hspell index.dic]
 
-Finds: words that appear twice, a sentence without its word, long sentences, odd characters, and other spellings
-that are not just the full spelling without some ו or י (allowed, but worth a look).
+Finds: words that appear twice, a sentence without its word or with two words of the bank, long sentences, odd
+characters, and other spellings that are not just the full spelling without some ו or י (allowed, but worth a look).
 With the two lists it also prints every word that neither of them knows, which is how typing mistakes show up:
   he_50k.txt  from github.com/hermitdave/FrequencyWords      index.dic  from the npm package dictionary-he"""
 import re
@@ -20,7 +20,7 @@ def say(kind, w, more=''):
     print(f"{kind:9} L{w['level']:02d}:{w['line']:<4} {w['word']} {more}")
 
 
-seen = {}
+seen, sentences = {}, {}
 for w in words:
     if not re.fullmatch("[א-ת'׳]+", w['word']):
         say('letters', w)
@@ -34,6 +34,8 @@ for w in words:
             say('other', w, o)
     if not any(holds(t, bare(w['word'])) for t in bare(w['sentence']).split()):
         say('sentence', w, w['sentence'])
+    if sentences.setdefault(bare(w['sentence']), w) is not w:
+        say('shared', w, f"{w['sentence']} = {sentences[bare(w['sentence'])]['word']}")
     if len(w['sentence'].split()) > 9:
         say('long', w, w['sentence'])
     if not re.search('[.!?]$', w['sentence']):

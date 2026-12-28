@@ -16,13 +16,16 @@ const KEY = Object.fromEntries(Object.entries({
 }).map(([code, letter]) => [letter, code]));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 
-let server, browser, root;
+let server, browser, root, second = false;             // second: the server gives another version of the app
 test.before(async () => {
   server = http.createServer((q, r) => {
     const name = decodeURIComponent(q.url.split('?')[0]).replace(/^\/spelling\//, '') || 'index.html';
     const file = path.join(SITE, name);
     if (!q.url.startsWith('/spelling/') || !file.startsWith(SITE) || !fs.existsSync(file)) { r.writeHead(404).end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' }).end(fs.readFileSync(file));
+    let body = fs.readFileSync(file);
+    if (second && name === 'sw.js') body = String(body).replace("VERSION = '", "VERSION = 'second-");
+    if (second && name === 'index.html') body = String(body).replace('<body', '<body data-second');
+    r.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' }).end(body);
   });
   await new Promise(done => server.listen(0, '127.0.0.1', done));
   root = `http://127.0.0.1:${server.address().port}/spelling/`;
@@ -241,7 +244,7 @@ test('the sound: word, sentence, word; again with the space bar; slowly', async 
 test('without internet: the app opens and the open level can be played', async () => {
   const page = await open({ sw: 'allow' });
   await start(page, 1);
-  const total = await page.evaluate(() => 2 * WORDS.filter(w => w[3] === 1).length);
+  const total = await page.evaluate(() => new Set(WORDS.filter(w => w[3] === 1).flatMap(w => [w[4], w[5]])).size);     // בן and בין share one
   const stored = () => page.evaluate(async () => (await (await caches.open('kan-kotvim-sound')).keys()).length);
   for (let k = 0; k < 300 && await stored() < total; k++) await page.waitForTimeout(200);
   assert.ok(await stored() >= total);
@@ -256,6 +259,29 @@ test('without internet: the app opens and the open level can be played', async (
   assert.equal(await score(page), 1);
   assert.equal(await page.textContent('#nudge'), '');
   page.errors = page.errors.filter(e => !/Failed to load resource/.test(e));      // recordings of other levels
+  await close(page);
+});
+
+test('a new version replaces the old one from the first page, not in the middle of a word', async () => {
+  const page = await open({ sw: 'allow' });
+  const isSecond = () => page.evaluate(() => document.body.hasAttribute('data-second'));
+  const names = () => page.evaluate(async () => (await caches.keys()).filter(k => k.includes('-app-')).join());
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  assert.equal(await isSecond(), false);
+  try {
+    second = true;
+    await start(page, 1);
+    const word = (await now(page)).word;
+    await page.evaluate(() => navigator.serviceWorker.ready.then(r => r.update()));
+    for (let k = 0; k < 50 && !/^kan-kotvim-app-second-\w+$/.test(await names()); k++) await page.waitForTimeout(100);
+    assert.match(await names(), /^kan-kotvim-app-second-\w+$/);
+    assert.equal(await isSecond(), false);
+    assert.equal((await now(page)).word, word);
+    second = false;                                    // and back, this time from the first page
+    await page.reload();
+    await page.waitForFunction(() => !document.body.hasAttribute('data-second'), null, { timeout: 5000 });
+    assert.equal(await page.isHidden('#home'), false);
+  } finally { second = false; }
   await close(page);
 });
 

@@ -13,7 +13,7 @@ MISFIT = 3                          # the price of a letter without a sound, or 
 def line_up(word, say):
     """Returns (price, the sound of each letter or ''). A price of about 1.3 or more means that they do not fit."""
     letters = [c for c in word if 'א' <= c <= 'ת']
-    together = 'ts|dʒ' if 'תש' in word else 'ts|tʃ|dʒ'              # in תשובה these are two sounds
+    together = 'ts|dʒ' if re.search('[תט]ש', word) else 'ts|tʃ|dʒ'  # in תשובה these are two sounds
     sounds = re.findall(together + r'|[^ˈ\s.,!?]', say)
     n, m = len(letters), len(sounds)
     D = [[(1e9, None)] * (m + 1) for _ in range(n + 1)]
