@@ -1,17 +1,22 @@
 """Checks the word lists. Usage: check_words.py [frequency list] [Hspell index.dic]
 
 Finds: words that appear twice, a sentence without its word or with two words of the bank, long sentences, odd
-characters, and other spellings that are not just the full spelling without some ו or י (allowed, but worth a look).
+characters, and other spellings that have other consonants than the word (allowed, but worth a look).
 With the two lists it also prints every word that neither of them knows, which is how typing mistakes show up:
   he_50k.txt  from github.com/hermitdave/FrequencyWords      index.dic  from the npm package dictionary-he"""
 import re
 import sys
 from collections import Counter
 
-from common import PREFIX, bare, holds, left_out, load_words
+from common import PREFIX, bare, holds, load_words
 
 words = load_words()
 notes = 0
+
+
+def consonants(t):
+    """What is the same in all the spellings of a word: גלובאלי and גלובלי, סנדביץ and סנדוויץ, טכס and טקס."""
+    return re.sub('[אהובי]', '', bare(t)).translate(str.maketrans('טק', 'תכ'))
 
 
 def say(kind, w, more=''):
@@ -30,7 +35,7 @@ for w in words:
         else:
             seen[form] = w
     for o in w['others']:
-        if not left_out(w['word'], o):
+        if consonants(o) != consonants(w['word']):
             say('other', w, o)
     if not any(holds(t, bare(w['word'])) for t in bare(w['sentence']).split()):
         say('sentence', w, w['sentence'])

@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { readFileSync } = require('node:fs');
-const { check, explain, leftOut, place } = require('../../spell.js');
+const { check, explain, patterns, place } = require('../../spell.js');
 const WORDS = new Function(readFileSync(require.resolve('../../words.js'), 'utf8') + 'return WORDS;')();
 const kinds = r => r.cells.map(c => c.kind).join(' ');
 const bad = r => r.cells.filter(c => !['ok', 'opt'].includes(c.kind)).map(c => `${c.w || '-'}>${c.r || '-'}`).join(' ');
@@ -15,6 +15,30 @@ test('full and defective spelling are both right, also mixed', () => {
 test('without a listed defective form a missing vav is a mistake', () => {
   const r = check('שען', 'שעון', []);
   assert.ok(!r.ok); assert.equal(bad(r), '->ו');
+});
+test('an added letter that many people write is right too', () => {
+  assert.ok(check('שיגרתי', 'שגרתי', ['שיגרתי']).ok);
+  assert.ok(!check('שיגרתי', 'שגרתי', ['שיגרתי']).exact);
+  assert.ok(!check('שיגרתי', 'שגרתי', []).ok);
+  assert.ok(!check('שגירתי', 'שגרתי', ['שיגרתי']).ok);
+  // beside another mistake the added letter is still fine, and the sounds of the other letters are still known
+  const r = check('שיגרטי', 'שגרתי', ['שיגרתי']);
+  assert.equal(bad(r), 'ט>ת');
+  assert.deepEqual(r.cells.filter(c => c.more).map(c => c.w), ['י']);
+  assert.deepEqual(explain(r.cells, '00000'), ['כותבים ת ולא ט. הן נשמעות אותו דבר.']);
+  // no added letter: nothing about it
+  assert.deepEqual(check('שגרטי', 'שגרתי', ['שיגרתי']).cells.filter(c => c.more), []);
+  assert.equal(check('גשרתי', 'שגרתי', ['שיגרתי']).mistakes, 1);
+});
+test('one spelling can both add a letter and leave one out', () => {
+  for (const t of ['שוויון', 'שויון', 'שיוויון', 'שיויון']) assert.ok(check(t, 'שוויון', ['שויון', 'שיויון']).ok, t);
+  assert.ok(!check('מציינת', 'מצוינת', ['מצינת', 'מצויינת']).ok);
+});
+test('each shorter spelling stands by itself', () => {
+  for (const t of ['ניווט', 'נווט', 'ניוט']) assert.ok(check(t, 'ניווט', ['נווט', 'ניוט']).ok, t);
+  assert.ok(!check('נוט', 'ניווט', ['נווט', 'ניוט']).ok);
+  for (const t of ['צוהריים', 'צהריים', 'צהרים', 'צוהרים']) assert.ok(check(t, 'צוהריים', ['צהריים', 'צהרים']).ok, t);
+  assert.ok(!check('צוהוריים', 'צוהריים', ['צהריים', 'צהרים']).ok);
 });
 test('another accepted spelling that is not shorter', () => {
   assert.ok(check('גיאומטריה', 'גאומטריה', ['גיאומטריה']).ok);
@@ -80,10 +104,12 @@ test('nothing written', () => {
   const r = check('', 'ראש', []);
   assert.ok(!r.ok); assert.equal(kinds(r), 'miss miss miss');
 });
-test('leftOut finds only vav and yod', () => {
-  assert.deepEqual(leftOut('עוגייה', 'עוגיה').length, 1);
-  assert.equal(leftOut('שולחן', 'שולח'), null);
-  assert.deepEqual(leftOut('מטרייה', 'מטריה').length, 1);
+test('only vav and yod can be optional or added; any other spelling is a pattern of its own', () => {
+  const show = (word, ...others) => patterns(word, others).map(p => p.map(x => x.opt ? `(${x.c})` : x.more ? `${x.c}+` : x.c).join(''));
+  assert.deepEqual(show('שולחן', 'שלחן'), ['שולחן', 'ש(ו)לחן']);
+  assert.deepEqual(show('שגרתי', 'שיגרתי'), ['שגרתי', 'שי+גרתי']);
+  assert.deepEqual(show('דוגמה', 'דגמה', 'דוגמא'), ['דוגמה', 'ד(ו)גמה', 'דוגמא']);
+  assert.equal(show('עוגייה', 'עוגיה')[1].match(/\(י\)/g).length, 1);
 });
 test('"sound the same" is said only when it is true in this word', () => {
   assert.deepEqual(explain(check('חלב', 'כלב', []).cells, '001'), ['כותבים כ ולא ח.']);

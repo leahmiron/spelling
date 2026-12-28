@@ -17,37 +17,6 @@
   // Geresh (צ'יפס) and other marks never count as a mistake.
   const letters = s => (s || '').replace(/[^א-ת]/g, '');
 
-  // Which letters of `full` does `short` leave out? Only ו and י may be left out.
-  function leftOut(full, short) {
-    const fits = (f, s) => {
-      let i = 0;
-      for (const c of f) { if (i < s.length && s[i] === c) i++; else if (c !== 'ו' && c !== 'י') return false; }
-      return i === s.length;
-    };
-    if (!fits(full, short)) return null;
-    const gone = [];
-    let i = 0;
-    for (let k = 0; k < full.length; k++) {
-      if (short[i] === full[k] && fits(full.slice(k + 1), short.slice(i + 1))) i++;
-      else gone.push(k);
-    }
-    return gone;
-  }
-
-  // All accepted spellings of a word as patterns: a list of letters, some of them optional.
-  // שולחן + שלחן  ->  ש (ו) ל ח ן.   A spelling that is not shorter in this way is a pattern of its own.
-  function patterns(word, others) {
-    const full = letters(word);
-    const optional = new Set();
-    const extra = [];
-    for (const o of others || []) {
-      const gone = leftOut(full, letters(o));
-      if (gone) gone.forEach(k => optional.add(k));
-      else extra.push([...letters(o)].map(c => ({ c, opt: false })));
-    }
-    return [[...full].map((c, k) => ({ c, opt: optional.has(k) })), ...extra];
-  }
-
   function swapCost(w, r) {                       // price of writing w where r belongs
     if (base(w) === base(r)) return 0.5;          // מ / ם
     if (soundAlike(w, r)) return 0.8;
@@ -55,10 +24,11 @@
     return 1.15;
   }
 
-  // Lines the written letters up against one pattern. Returns { cost, cells }.
-  // cell: { w: written letter or '', r: right letter or '', kind }
+  // Lines the written letters up against one pattern (see below). Returns { cost, cells }.
+  // cell: { w: written letter or '', r: right letter or '', kind, more: true for a letter that another spelling adds }
   // kind: ok | opt (left out, allowed) | sub | final | miss | extra | swap
-  function align(typed, pat) {
+  // strict: letters can only be left out or added, never stand in place of each other
+  function align(typed, pat, strict) {
     const n = typed.length, m = pat.length;
     const D = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(Infinity));
     const B = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(null));
@@ -66,31 +36,45 @@
     for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
       const go = (cost, from) => { if (cost < D[i][j] - 1e-9) { D[i][j] = cost; B[i][j] = from; } };
       if (i && j) {
-        const w = typed[i - 1], r = pat[j - 1].c;
-        go(D[i - 1][j - 1] + (w === r ? 0 : swapCost(w, r)), 'both');
+        const w = typed[i - 1], p = pat[j - 1];
+        if (w === p.c) go(D[i - 1][j - 1], 'both');
+        else if (!strict && !p.more) go(D[i - 1][j - 1] + swapCost(w, p.c), 'both');
       }
-      if (i > 1 && j > 1 && typed[i - 1] !== typed[i - 2] &&
+      if (!strict && i > 1 && j > 1 && typed[i - 1] !== typed[i - 2] &&
           typed[i - 1] === pat[j - 2].c && typed[i - 2] === pat[j - 1].c) go(D[i - 2][j - 2] + 1, 'swap');
       if (j) go(D[i][j - 1] + (pat[j - 1].opt ? 0.01 : VOWEL.includes(pat[j - 1].c) ? 0.75 : 0.9), 'miss');
       if (i) go(D[i - 1][j] + (VOWEL.includes(typed[i - 1]) ? 0.75 : 0.9), 'extra');
     }
     const cells = [];
     let i = n, j = m;
+    const add = (w, p, kind) => cells.push({ w, r: p ? p.c : '', kind, ...(p && p.more && { more: true }) });
     while (i || j) {
       const from = B[i][j];
       if (from === 'both') {
-        const w = typed[--i], r = pat[--j].c;
-        cells.push({ w, r, kind: w === r ? 'ok' : base(w) === base(r) ? 'final' : 'sub' });
+        const w = typed[--i], p = pat[--j];
+        add(w, p, w === p.c ? 'ok' : base(w) === base(p.c) ? 'final' : 'sub');
       } else if (from === 'swap') {
-        cells.push({ w: typed[i - 1], r: pat[j - 1].c, kind: 'swap' }, { w: typed[i - 2], r: pat[j - 2].c, kind: 'swap' });
+        add(typed[i - 1], pat[j - 1], 'swap'); add(typed[i - 2], pat[j - 2], 'swap');
         i -= 2; j -= 2;
       } else if (from === 'miss') {
-        j--; cells.push({ w: '', r: pat[j].c, kind: pat[j].opt ? 'opt' : 'miss' });
-      } else {
-        i--; cells.push({ w: typed[i], r: '', kind: 'extra' });
-      }
+        j--; add('', pat[j], pat[j].opt ? 'opt' : 'miss');
+      } else add(typed[--i], null, 'extra');
     }
     return { cost: D[n][m], cells: cells.reverse() };
+  }
+
+  // The accepted spellings of a word as patterns. A pattern is a list of letters: { c, opt, more }.
+  //   שולחן, שלחן    ->  ש (ו) ל ח ן     a letter that another spelling leaves out is optional (opt)
+  //   שגרתי, שיגרתי  ->  ש י ג ר ת י     a letter that another spelling adds is marked (more)
+  //   דוגמה, דוגמא   ->  ד ו ג מ א       any other spelling is a pattern of its own
+  const plain = s => [...s].map(c => ({ c, opt: false, more: false }));
+  function patterns(word, others) {
+    const full = plain(letters(word));
+    return [full, ...(others || []).map(letters).map(other => {
+      const { cells } = align(other, full, true);
+      if (!cells.every(({ w, r, kind }) => kind === 'ok' || 'וי'.includes(w || r))) return plain(other);
+      return cells.map(({ w, r, kind }) => ({ c: r || w, opt: kind === 'miss', more: kind === 'extra' }));
+    })];
   }
 
   // The answer for one attempt.
@@ -119,11 +103,11 @@
   function explain(cells, soft) {
     const out = [];
     const last = cells.length - 1;
-    const known = soft && soft.length === cells.filter(c => c.r).length;
+    const known = soft && soft.length === cells.filter(c => c.r && !c.more).length;     // letters that `soft` knows
     let at = -1;
     cells.forEach((c, k) => {
       const { w, r, kind } = c;
-      if (r) at++;
+      if (r && !c.more) at++;
       if (kind === 'final') {
         out.push(FROM_FINAL[r] ? `בסוף המילה כותבים ${r} ולא ${w}.` : `באמצע המילה כותבים ${r} ולא ${w}.`);
       } else if (kind === 'sub') {
@@ -152,7 +136,7 @@
     return m ? m.index + m[0].length - word.length : -1;
   }
 
-  const api = { check, explain, patterns, letters, leftOut, place };
+  const api = { check, explain, patterns, letters, place };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Spell = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -38,10 +38,12 @@ h1 { font: 400 clamp(58px, 13vw, 96px)/1.08 'Gveret Levin', Rubik, sans-serif; c
 .demo .row + .row { margin-top: 0; }
 .demo .tile.fix { animation-delay: .5s; }
 .sticker h2 { font-size: 18px; font-weight: 500; margin: 20px 0 10px; padding-top: 18px; border-top: 2px solid var(--rule); }
-.grades { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 9px; }
-.grades button { font-size: 28px; font-weight: 700; aspect-ratio: 1; border-radius: 13px; border: 2px solid var(--cover); color: var(--cover-deep); background: #fff; display: grid; place-items: center; }
-.grades button:hover { background: #eaf1ff; }
-.grades button.mine { background: var(--cover); color: #fff; }
+/* the levels stand like stairs: the harder, the higher */
+.pick { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.pick button { height: calc(42px + var(--k) * 3px); padding: 0; font-size: 24px; font-weight: 700; border-radius: 12px; border: 2px solid var(--cover); color: var(--cover-deep); background: #fff; display: grid; place-items: center; }
+.pick button:hover { background: #eaf1ff; }
+.pick button.mine { background: var(--cover); color: #fff; }
+.tip { font-size: 16px; color: var(--soft); margin-top: 10px; text-wrap: balance; }
 .more { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; }
 .more button { color: #fff; font-weight: 500; padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 2px solid rgb(255 255 255 / .55); }
 .more button:hover { background: var(--cover-deep); }
@@ -129,13 +131,14 @@ h1 { font: 400 clamp(58px, 13vw, 96px)/1.08 'Gveret Levin', Rubik, sans-serif; c
 .read h2 { font-size: 19px; margin-top: 20px; }
 .read a { color: var(--cover-deep); }
 .read .go { display: block; margin: 16px auto; }
+.read .plain { padding-inline: 0; }
 #missed { list-style: none; border-top: 2px solid var(--rule); }
 #missed li { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--rule); padding: 6px 4px; font-size: 22px; font-weight: 600; }
 #missed button { width: 46px; height: 46px; border-radius: 50%; background: var(--cover); display: grid; place-items: center; }
 #missed svg { width: 26px; height: 26px; fill: #fff; }
 
 @media (max-width: 640px) {
-  .grades { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 300px; margin-inline: auto; }
+  .pick { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 320px; margin-inline: auto; }
   .cover { background: var(--cover); }
   .page { background: var(--paper); }
   .step { padding: 6px 11px; font-size: 16px; }

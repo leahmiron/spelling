@@ -9,6 +9,9 @@ code. GitHub Pages serves `main` as it is, so a push to `main` updates https://l
 - The Chromebook comes first, Android second. Text on screen is Hebrew only.
 - A free computer voice, recorded ahead of time. Leah chose the voice "sara".
 - A short sentence after each word. Full and defective spelling are both right.
+- An extra י that many people write, such as שיגרתי, is not a mistake either.
+- The child chooses a level on the first page and never a school grade. No grade is shown anywhere in the app, because it
+  may influence the child. Grades belong only behind the scenes, as here.
 - "Easier" and "harder" are buttons.
 - After a mistake: the child's word above the right word with the wrong letters marked, then the child writes it again.
 - No lists from parents or teachers, because there is no weekly dictation at school.
@@ -47,15 +50,23 @@ One line for each word: `full spelling | other accepted spellings, with / betwee
 שולחן|שלחן|האוכל כבר על השולחן.
 ```
 
-- The full spelling follows the rules of the Academy of the Hebrew Language from 2017 (אימא, תוכנית, אמיתי, but צהריים).
+- The full spelling follows the rules of the Academy of the Hebrew Language from 2017 (אימא, תוכנית, אמיתי, צוהריים). When
+  in doubt, look in https://hebrew-academy.org.il/wp-content/uploads/klalei-haktiv-2017.pdf: most word lists are older.
 - The defective spelling is the one that is written with niqqud: שֻׁלְחָן gives שלחן, סִפּוּר gives ספור. A ו that stays in the
   spelling with niqqud is not optional: אוֹכֵל and שׁוֹטֵר have no defective form. Mixed forms are accepted by themselves,
   because every ו or י that only the full form has is optional.
-- An alternative that is not made by leaving out ו or י (גאוגרפיה / גיאוגרפיה) is accepted as a spelling of its own.
+- Spellings that are not official are accepted too when about 1 writer in 50 or more uses them and few would call them a
+  mistake: an added י (שיגרתי, ריצפה, מסיכה), a doubled ו or י (ווילון, מצויין), another letter (דוגמא, גלובאלי).
+  `other_spellings.py` finds them. What hardly anyone writes (מיכתב) and what is known as a mistake (אצלינו, הסטוריה,
+  אינטיליגנציה) stays a mistake.
+- How `spell.js` reads an alternative: when it differs from the word only in ו and י, each letter that it leaves out or
+  adds may be written or not. So the mixed form שיויון also allows שיוויון. Where the mixed form is another word, list the
+  long one alone (מגוון|מגון/מיגוון, because מיגון is another word). Any other alternative (דוגמא) is a spelling of its own.
 - The sentence has the word itself (letters such as ה or ב may be attached), nine words at most, and makes clear which
   word is meant: אור or עור, קנה or כנה.
 - Levels: 1 to 3 short, common words that are written as they sound; 4 to 6 letters that sound the same (ט/ת, כ/ק, ח/כ,
-  א/ע) and longer words; 7 to 10 patterns, rare roots, loan words and words from textbooks. Grade n starts at level n.
+  א/ע) and longer words; 7 to 10 patterns, rare roots, loan words and words from textbooks. Behind the scenes, level n is
+  meant for grade n.
 - No words that do not suit children, and no brand names.
 
 ## Adding words

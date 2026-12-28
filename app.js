@@ -2,7 +2,6 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const GRADES = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח'];   // grade n starts at level n
   const LEVELS = 10;
   const STORE = 'kan-kotvim-1';
   const PRAISE = ['נכון!', 'מצוין!', 'יפה מאוד!', 'כל הכבוד!'];
@@ -258,18 +257,21 @@
       box.style.setProperty('--n', Math.max(6, cells.length));
       const top = { ok: '', opt: 'none', miss: 'gap', extra: 'bad', sub: 'bad', final: 'bad', swap: 'bad' };
       const bottom = { ok: '', opt: 'may', miss: 'fix', extra: 'none', sub: 'fix', final: 'fix', swap: 'fix' };
-      const right = row(typed ? 'נכון' : '', cells.map((c, k) => tile(c.r, bottom[c.kind], k)));
+      const right = row(typed ? 'נכון' : '', cells.map((c, k) => tile(c.r, c.more ? 'may' : bottom[c.kind], k)));
       box.replaceChildren(...(typed ? [row('כתבת', cells.map(c => tile(c.w || (c.kind === 'miss' ? '?' : ''), top[c.kind]))), right] : [right]));
       box.setAttribute('aria-label', `${typed ? 'כתבתם ' + typed + '. ' : ''}נכון: ${current.word}`);
       if (typed) Spell.explain(cells, current.soft).slice(0, 3).forEach(l => notes.push(note(withLetters(l))));
-      const may = [...new Set(cells.filter(c => c.kind === 'opt').map(c => c.r))];
-      if (may.length) notes.push(note(['אפשר לכתוב עם ', bold(may.join(' ו־')), ' ואפשר בלי.']));
+      const may = [...new Set(cells.filter(c => c.kind === 'opt' || c.more).map(c => c.r))];
+      if (may.length) notes.push(note(['אפשר לכתוב עם ', ...may.flatMap((c, k) => k ? [' ועם ', bold(c)] : [bold(c)]), ' ואפשר בלי.']));
     } else {
       const list = [...typed];
       box.style.setProperty('--n', Math.max(6, list.length));
       box.replaceChildren(row('', list.map(c => tile(c, 'good'))));
       box.setAttribute('aria-label', typed);
-      if (!result.exact) notes.push(note([current.word.length >= typed.length ? 'בכתיב מלא: ' : 'כותבים גם כך: ', bold(current.word)], 'full'));
+      if (!result.exact) {                         // a shorter spelling, or another one that many people use
+        const shorter = result.cells.some(c => c.kind === 'opt') && !result.cells.some(c => c.more);
+        notes.push(note([shorter ? 'בכתיב מלא: ' : 'כותבים גם כך: ', bold(current.word)], 'full'));
+      }
     }
     notes.push(sentence());
     $('notes').replaceChildren(...notes);
@@ -348,7 +350,9 @@
     const back = saved.level > 0;
     $('resume').hidden = !back;
     $('resume').textContent = `להמשיך ברמה ${saved.level}`;
-    $('askGrade').textContent = back ? 'או להתחיל לפי כיתה' : 'באיזו כיתה אתם?';
+    $('askLevel').textContent = back ? 'או לבחור רמה אחרת' : 'באיזו רמה להתחיל?';
+    $('tip').hidden = back;
+    [...$('pick').children].forEach((b, k) => b.classList.toggle('mine', k + 1 === saved.level));
     const n = missedWords().length;
     $('openList').hidden = !n;
     $('openList').textContent = `מילים לחזרה: ${n}`;
@@ -364,12 +368,13 @@
       return li;
     }));
   }
-  GRADES.forEach((g, k) => {
-    const b = el('button', '', g);
-    b.setAttribute('aria-label', `כיתה ${g}`); b.onclick = () => begin(k + 1);
-    $('grades').append(b);
-  });
-  for (let k = 0; k < LEVELS; k++) $('dots').append(el('i'));
+  for (let k = 1; k <= LEVELS; k++) {
+    const b = el('button', '', k);
+    b.style.setProperty('--k', k);
+    b.setAttribute('aria-label', `רמה ${k}`); b.onclick = () => begin(k);
+    $('pick').append(b);
+    $('dots').append(el('i'));
+  }
   buildKeys();
   $('resume').onclick = () => begin();
   $('easier').onclick = () => changeLevel(-1);

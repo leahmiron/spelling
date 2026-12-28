@@ -57,7 +57,7 @@ async function open({ width = 1366, height = 657, sw = 'block', touch = false } 
   await page.goto(root);
   return page;
 }
-const start = (page, grade) => page.click(`#grades button:nth-child(${grade})`);
+const start = (page, level) => page.click(`#pick button:nth-child(${level})`);
 const now = page => page.evaluate(() => window.now);
 const keys = async (page, text) => { for (const c of text) await page.keyboard.press(KEY[c]); };
 const plain = w => w.word.replace(/[^א-ת]/g, '');
@@ -114,6 +114,36 @@ test('defective spelling is right too, and the full spelling is shown', async ()
     await page.keyboard.press('Enter');
   }
   assert.fail('no word with a defective spelling came up');
+});
+
+test('the first page asks for a level and says nothing about grades', async () => {
+  const page = await open();
+  assert.deepEqual(await page.$$eval('#pick button', all => all.map(b => b.textContent)), ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
+  assert.ok(!/כית/.test(await page.evaluate(() => document.body.innerText)));
+  await start(page, 10);
+  assert.equal(await level(page), 'רמה 10');
+  await page.click('#play [data-home]');
+  assert.match(await page.textContent('#resume'), /ברמה 10/);
+  assert.deepEqual(await page.$$eval('#pick .mine', all => all.map(b => b.textContent)), ['10']);
+  await close(page);
+});
+
+test('another spelling that many people use is right, and the usual one is shown', async () => {
+  const page = await open();
+  await start(page, 10);
+  for (let k = 0; k < 60; k++) {
+    const w = await now(page);
+    const longer = w.others.find(o => o.length > w.word.length);
+    await keys(page, longer || plain(w));
+    await page.keyboard.press('Enter');
+    assert.equal(await score(page), k + 1, `${longer} for ${w.word}`);
+    if (longer) {
+      assert.match(await page.textContent('#notes'), new RegExp('כותבים גם כך: ' + w.word));
+      return close(page);
+    }
+    await page.keyboard.press('Enter');
+  }
+  assert.fail('no word with a longer spelling came up');
 });
 
 test('a mistake: both words are shown, the child writes it again, and the word comes back', async () => {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>כאן כותבים</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="תרגול איות בעברית לכיתות א' עד ח': שומעים מילה, כותבים אותה ורואים איפה טעיתם.">
+<meta name="description" content="תרגול איות בעברית: שומעים מילה, כותבים אותה ורואים איפה טעיתם.">
 <meta name="theme-color" content="#1f5ad1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -23,8 +23,9 @@
       <div class="row"><span class="tile">ש</span><span class="tile">ו</span><span class="tile">ל</span><span class="tile fix" style="--k:0">ח</span><span class="tile">ן</span></div>
     </div>
     <button id="resume" class="go" hidden></button>
-    <h2 id="askGrade">באיזו כיתה אתם?</h2>
-    <div class="grades" id="grades"></div>
+    <h2 id="askLevel">באיזו רמה להתחיל?</h2>
+    <div class="pick" id="pick"></div>
+    <p class="tip" id="tip">1 הכי קלה, 10 הכי קשה. אפשר לעבור רמה בכל רגע.</p>
   </div>
   <nav class="more">
     <button id="openList" hidden></button>
@@ -89,12 +90,12 @@
     <p><b id="howMany"></b></p>
     <h2>איך כותבים כאן</h2>
     <p>אפשר לכתוב במקלדת של המחשב או באותיות שעל המסך. במקלדת אין צורך לעבור לעברית. <b>Enter</b> בודק וממשיך, ו<b>רווח</b> משמיע את המילה שוב.</p>
-    <p>גם כתיב מלא וגם כתיב חסר נחשבים נכונים. אחרי תשובה בכתיב חסר רואים גם את הכתיב המלא, לפי כללי האקדמיה ללשון העברית.</p>
+    <p>גם כתיב מלא וגם כתיב חסר נחשבים נכונים, וגם כתיב אחר שהרבה אנשים משתמשים בו, כמו שיגרתי או דוגמא. אחרי תשובה כזאת רואים גם את הכתיב המלא לפי כללי האקדמיה ללשון העברית.</p>
     <h2>הקול</h2>
     <p>את המילים והמשפטים מקריא קול של מחשב, לא אדם. אם מילה נשמעת לא ברור, כדאי ללחוץ על "לאט" או על "עם המשפט".</p>
     <h2>פרטיות</h2>
     <p>ההתקדמות נשמרת רק במכשיר הזה. שום דבר לא נשלח ואין פרסומות.</p>
-    <button id="reset" class="plain">למחוק את ההתקדמות במכשיר הזה</button>
+    <p><button id="reset" class="plain">למחוק את ההתקדמות במכשיר הזה</button></p>
     <h2>תודות</h2>
     <p>הקול: <a href="https://bluetts.com">BlueTTS</a> (התוכנה ברישיון MIT, ומפענח הקול ברישיון OpenRAIL-M), לפי דוגמת קול מהאוסף <a href="https://www.openslr.org/141/">LibriTTS-R</a> (רישיון CC BY 4.0). הגופנים: Rubik ו־Gveret Levin (רישיון OFL).</p>
   </div>

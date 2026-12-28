@@ -1,6 +1,6 @@
 // Keeps the app and its recordings on the device, so that it opens and works without internet.
 // VERSION and SHELL are filled in by _dev/tools/build.py: run it after any change to the app.
-const VERSION = 'ff920b11';
+const VERSION = '3464a510';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'spell.js', 'words.js', 'manifest.webmanifest', 'fonts/gveret-levin.woff2', 'fonts/rubik-hebrew.woff2', 'fonts/rubik-latin.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/icon.svg'];
 const APP = 'kan-kotvim-app-' + VERSION, SOUND = 'kan-kotvim-sound';
 
